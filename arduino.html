@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Arduinoによるマイコン学習 | Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header class="container header" style="padding:56px 0 18px;">
+    <h1 class="detail-title">Arduinoによるマイコン学習</h1>
+    <p class="subtitle">センサー / 電子回路 / 制御プログラミング（試作・改善）</p>
+
+    <div class="kv">
+      <span class="badge">Arduino</span>
+      <span class="badge">C/C++</span>
+      <span class="badge">回路</span>
+      <span class="badge">配線</span>
+      <span class="badge">デバッグ</span>
+    </div>
+
+    <div class="breadcrumb">
+      <a href="index.html">← トップへ戻る</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <!-- ===== 概要 ===== -->
+      <h2>概要</h2>
+      <p class="muted">
+        Arduinoを用いて、マイコンの基本（入出力・回路構成・制御）を学習し、簡単な試作を行った。
+        回路図の読み取りとブレッドボード配線を行い、意図通りに動かない原因（配線ミス・抵抗値・電源・信号の取り方）を切り分けながら改善した。
+        ここでは、徐々に明るくなって暗くなる変化を再現するプログラムを組んだ。
+      </p>
+
+      <!-- ===== 回路・配線 ===== -->
+      <h2>回路・配線</h2>
+
+      <h3 class="img-title">回路図</h3>
+      <div class="screenshots">
+        <img src="photo/kairo.png" alt="回路図" class="img-small" />
+      </div>
+
+      <h3 class="img-title">配線（ブレッドボード）</h3>
+      <div class="screenshots">
+        <img src="photo/haisen1.png" alt="配線写真1" class="img-code" />
+        <img src="photo/haisen2.png" alt="配線写真2" class="img-code" />
+      </div>
+
+      <!-- ===== 実装 ===== -->
+      <h2>実装（コード）</h2>
+
+      <h3 class="img-title">Arduinoスケッチ</h3>
+      <div class="screenshots">
+        <img src="photo/ar_code1.png" alt="Arduinoコード例1" />
+        <img src="photo/ar_code2.png" alt="Arduinoコード例2" class="img-code" />
+
+      </div>
+
+      <!-- ===== 取り組み内容 ===== -->
+      <h2>取り組み内容</h2>
+      <div class="detail-grid">
+        <div class="box">
+          <h4>課題</h4>
+          <p class="muted">
+            回路図通りに組んだつもりでも、配線の差し間違い・GNDの取り方・抵抗値の選定などで動作が不安定になることがあった。
+            プルアップ/プルダウンを設けないと入力ピンがフローティング状態になり、誤動作を起こす。また、LEDにもちゃんと抵抗がないと
+            ショートしてLEDやマイコンが破壊されてしまうので慎重に行う必要があった。
+          </p>
+        </div>
+
+        <div class="box">
+          <h4>解決</h4>
+          <p class="muted">
+            最小構成から動作確認し、段階的に部品を増やして原因箇所を特定した。この際に絶対に抵抗だけは気をつけるようにした。(壊れるのが怖い)
+            接続する際に自分なりのイメージを必ず持つようにした。それは問題を解くイメージというよりは回路が綺麗に繋がっているイメージである。
+            結果、回路が大体うまく繋がりその後微調整することで問題を解いた。
+          </p>
+        </div>
+
+        <div class="box">
+          <h4>技術要素</h4>
+          <ul>
+            <li>回路図の理解とブレッドボード配線</li>
+            <li>デジタル入出力（LED / スイッチ等）</li>
+            <li>アナログ入力（センサー値の取得）</li>
+            <li>Arduino言語の理解と記述</li>
+            <li>段階的検証（最小構成 → 拡張）</li>
+          </ul>
+        </div>
+
+        <div class="box">
+          <h4>学び</h4>
+          <p class="muted">
+            マイコン開発では、ソフトウェアだけでなく回路・電源・配線の品質も含めて動作が決まることを体感した。
+            うまく動かないときは、現象を観察し、仮説を立てて一つずつ検証することが最短ルートだと学んだ。
+            ソフトウェアと違う点は、実行結果が物体として見えるので触れられるプログラミングのように感じて楽しかった。
+            このようなLEDの点滅はイルミネーションで使えそう。
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <small>© Shunki Oi</small>
+  </footer>
+</body>
+</html>

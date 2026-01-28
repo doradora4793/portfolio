@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AWSによるサーバー構築 | Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header class="container header" style="padding:56px 0 18px;">
+    <h1 class="detail-title">AWSによるサーバー構築</h1>
+    <p class="subtitle">CloudFormationを用いたクラウド基盤の設計・構築</p>
+
+    <div class="kv">
+      <span class="badge">AWS</span>
+      <span class="badge">CloudFormation</span>
+      <span class="badge">S3</span>
+      <span class="badge">Lambda</span>
+      <span class="badge">VPC</span>
+    </div>
+
+    <div class="breadcrumb">
+      <a href="index.html">← トップへ戻る</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+
+      <!-- ===== 概要 ===== -->
+      <h2>概要</h2>
+      <p class="muted">
+        AWS CloudFormationを用いて複数のリソースをコード化し、再現可能なサーバー環境を構築した。
+        S3によるデータ管理、Lambdaによる処理、VPCによるネットワーク設計を行い、インフラの設計から
+        構築・動作確認まで一貫して実装した。実装した内容は「ホテルの予約を想定としたチャットボットの制作」である。
+        今回は決められた言葉を発言すれば次の質問に遷移するようにした。また、この会話記録をS3バケットに保存することで
+        履歴を見れる機能も加えた。
+      </p>
+
+      <!-- ===== アーキテクチャ ===== -->
+      <h2>全体アーキテクチャ</h2>
+      <div class="screenshots">
+        <img src="photo/arch.png" alt="AWS構成図" />
+      </div>
+
+      <!-- ===== IaC ===== -->
+      <h2>CloudFormation（Infrastructure as Code）</h2>
+      <div class="screenshots">
+        <img src="photo/CloudFormation.png" alt="CloudFormationテンプレート" />
+      </div>
+
+      <!-- ===== サービス設定 ===== -->
+      <h2>主要サービス設定</h2>
+      <div class="screenshots">
+        <img src="photo/s3_bucket.png" alt="S3バケット設定" />
+        <img src="photo/VPC_show.png" alt="VPCネットワーク設定" />
+        <img src="photo/lambda.png" alt="Lambda設定" />
+      </div>
+
+      <!-- ===== 結果 ===== -->
+      <h2>動作確認結果</h2>
+      <div class="screenshots">
+        <img src="photo/result.png" alt="動作確認画面" />
+      </div>
+
+      <!-- ===== 詳細説明 ===== -->
+      <h2>取り組み内容</h2>
+      <div class="detail-grid">
+
+        <div class="box">
+          <h4>課題</h4>
+          <p class="muted">
+            チャットボットを実現するためにはAmazon Lexというサービスが必要である。このサービスを利用したことがなく生成AIを活用しながら
+            CloudFormationのコードを考えてみたものの上手くいかない難点があった。また、トリガーとして会話記録をS3バケットと関連づけるの
+            も課題であった。他にもセキュリティグループやインターネットゲートウェイも理解しておかないと接続関係のエラーが発生してしまう。
+          </p>
+        </div>
+
+        <div class="box">
+          <h4>解決</h4>
+          <p class="muted">
+            CloudFormationとしてAmazon Lexを記述するのを諦め、最初から作成されている状態にした。そして、CloudFormationを実行した
+            際に他のサービスが適応されるようにすることで半自動のチャットボットを制作した。また、環境アーキテクチャ図があるおかげでサービス
+            の繋がりの関係は把握することができた。
+          </p>
+        </div>
+
+        <div class="box">
+          <h4>技術要素</h4>
+          <ul>
+            <li>CloudFormation（IaC）</li>
+            <li>S3（データ保存/処理）</li>
+            <li>Lambda（サーバーレス処理）</li>
+            <li>VPC（ネットワーク設計）</li>
+            <li>IAM（最小権限設計）</li>
+            <li>Amazon Lex（ボット）</li>
+
+          </ul>
+        </div>
+
+        <div class="box">
+          <h4>学び</h4>
+          <p class="muted">
+            環境アーキテクチャ図は全体を理解する上で大切である。そしてコードさえ記述できればCloudFormationでほぼ自動で作成できる。
+            VPCの設定の確認は大切。これらの知識を踏まえた上で現在はマインクラフトで大人数プレイのサーバーを構築している。
+          </p>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <small>© Shunki Oi</small>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Java言語によるタートルバトル | Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header class="container header" style="padding:56px 0 18px;">
+    <h1 class="detail-title">Java言語によるタートルバトル</h1>
+    <p class="subtitle">ソケット通信で命令を受け取り、複数タートルを動かす対戦プログラム</p>
+
+    <div class="kv">
+      <span class="badge">Java</span>
+      <span class="badge">Socket</span>
+      <span class="badge">GUI</span>
+      <span class="badge">設計</span>
+      <span class="badge">デバッグ</span>
+    </div>
+
+    <div class="breadcrumb">
+      <a href="index.html">← トップへ戻る</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <!-- ===== 概要 ===== -->
+      <h2>概要</h2>
+      <p class="muted">
+        Javaでタートル（亀）を操作するプログラムを開発した。クライアントが送る文字列コマンドを
+        サーバー側で受信し、命令（移動・回転など）として解釈してタートルを動かす。
+        複数タートルを同時に扱えるようにし、対戦（バトル）として動作するように拡張した。
+      </p>
+
+      <!-- ===== リンク ===== -->
+      <h2>リンク</h2>
+      <ul>
+        <li>
+          GitHub：
+          <a href="https://github.com/doradora4793/turtle" target="_blank" rel="noreferrer noopener">
+            リポジトリを開く
+          </a>
+        </li>
+        <li>
+          レポートPDF：
+          <a href="https://github.com/doradora4793/turtle/blob/main/turtle_report.pdf" target="_blank" rel="noreferrer noopener">
+            PDFを開く
+          </a>
+          <span class="muted">（GitHub上で閲覧できます）</span>
+        </li>
+      </ul>
+
+      <!-- ===== 動作画面 ===== -->
+      <h2>動作画面</h2>
+
+      <h3 class="img-title">対戦画面（バトル）</h3>
+      <p class="muted">
+            左から順番にプレイヤーが居る想定で、一人が操作すると全部が動くようになっている。赤いカメが自分のプレイヤーである。
+          </p>
+      <div class="screenshots">
+        <img src="photo/battle.png" alt="タートルバトル画面" />
+      </div>
+
+      <h3 class="img-title">通信ログ / 会話（コマンドのやり取り）</h3>
+      <div class="screenshots">
+        <img src="photo/talk.png" alt="コマンド通信ログ" />
+      </div>
+
+      <!-- ===== 実装 ===== -->
+      <h2>実装（コード）</h2>
+
+      <h3 class="img-title">主要ロジック（受信 → 解釈 → 反映）</h3>
+      <div class="screenshots">
+        <img src="photo/java_code1.png" alt="Javaコード例1" />
+        <img src="photo/java_code2.png" alt="Javaコード例2" />
+      </div>
+
+      <!-- ===== 詳細説明 ===== -->
+      <h2>取り組み内容</h2>
+      <div class="detail-grid">
+        <div class="box">
+          <h4>課題</h4>
+          <p class="muted">
+            文字列で届く命令を正しく解釈し、タートルの位置・向き・状態を破綻なく更新する必要があった。switch文を多用するので
+            理解を深めた上で、1回の命令で全てのクライアントが動くようにする方法を考えるのに苦戦した。大学の授業の一環であった
+            ため、習った範囲も網羅した上でオリジナリティを加える必要がある。また、複数タートルの管理や、想定外入力によるエラーを防ぐための例外処理も課題だった。
+          </p>
+        </div>
+
+        <div class="box">
+          <h4>解決</h4>
+          <p class="muted">
+            不具合が出た場合は通信ログと内部状態（座標・角度）のどこで差が出たかを確認し、再現手順を作って修正を進めた。
+            また、オリジナリティを追加するために新しい命令を加えた。カメの体力の消費して様々の場所にテレポートしたりギャンブル
+            コマンドで-1000から1000まで回復するなど面白い要素を加えることができた。
+          </p>
+        </div>
+
+        <div class="box">
+          <h4>技術要素</h4>
+          <ul>
+            <li>Socket通信（文字列コマンドの送受信）</li>
+            <li>コマンド処理（解釈 / 分岐 / 例外処理）</li>
+            <li>複数タートル管理（識別・状態管理）</li>
+            <li>GUI表示（画面反映の整合性）</li>
+            <li>デバッグ（ログ、再現手順、段階的修正）</li>
+            <li>簡潔でエレガントなプログラムの記述</li>
+          </ul>
+        </div>
+
+        <div class="box">
+          <h4>学び</h4>
+          <p class="muted">
+            通信や状態管理のあるプログラムでは、処理の流れを分解して「どこでズレたか」を切り分けることが重要だと学んだ。
+            プログラムコードを記述していると途中から意味がわからなくなるので、その時にチームに相談したり順序を追ってコードを
+            解読する必要があった。エラーが発生する場合は、エラーメッセージをちゃんと読む必要があると感じた。わからなければ生成AIに
+            エラーを送ると解決方法を教えてくれるので上手に活用する必要がある。
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <small>© Shunki Oi</small>
+  </footer>
+</body>
+</html>

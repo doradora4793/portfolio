@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ruby on Railsによる開発 | Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header class="container header" style="padding:56px 0 18px;">
+    <h1 class="detail-title">Ruby on Railsによる開発</h1>
+    <p class="subtitle">業務要件を想定したWebアプリを設計〜実装</p>
+
+    <div class="kv">
+      <span class="badge">Rails</span>
+      <span class="badge">DB</span>
+      <span class="badge">Docker</span>
+      <span class="badge">テスト</span>
+    </div>
+
+    <div class="breadcrumb">
+      <a href="index.html">← トップへ戻る</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+
+      <!-- ===== 概要 ===== -->
+      <h2>概要</h2>
+      <p class="muted">
+        Ruby言語を用いたRuby on Railsによるレンタカー予約システムを開発した。
+        4人1グループのチーム開発で、設計・実装・テスト・環境構築まで一貫して取り組んだ。
+        レンタカーサイトのUIについて詳しくなかったのでタイムズカーシェアを参考にした。そして、サービス名を
+        「Ruby on rails」から文字って「Ride on rails」とした。レールに乗るみたいで面白い言葉遊びになり満足している。
+      </p>
+
+      <!-- ===== リンク ===== -->
+      <h2>リンク</h2>
+      <ul>
+        <li>
+          Code：
+          <a href="https://github.com/doradora4793/rorcar" target="_blank" rel="noreferrer">
+            GitHub（リポジトリ）
+          </a>
+        </li>
+      </ul>
+
+      <!-- ===== 画面・資料 ===== -->
+      <h2>画面・設計資料</h2>
+
+      <h3 class="img-title">ER図と画面遷移設計</h3>
+      <div class="screenshots">
+        <img src="photo/ER.png" alt="ER図" />
+        <img src="photo/routing.png" alt="画面遷移設計" />
+      </div>
+
+      <h3 class="img-title">インフラ / 環境構築</h3>
+      <div class="screenshots">
+        <img src="photo/docker.png" alt="Docker環境" />
+      </div>
+
+      <h3 class="img-title">ユーザー画面</h3>
+      <div class="screenshots">
+        <img src="photo/top.png" alt="トップ画面" />
+        <img src="photo/reserve.png" alt="予約フォーム" />
+        <img src="photo/reserve_index.png" alt="予約一覧" />
+        <img src="photo/reserve_show.png" alt="予約詳細" />
+      </div>
+
+      <h3 class="img-title">管理者機能</h3>
+      <div class="screenshots">
+        <img src="photo/member.png" alt="会員管理" />
+        <img src="photo/admin.png" alt="管理者画面" />
+        <img src="photo/NS.png" alt="UI例" />
+      </div>
+
+      <!-- ===== 詳細説明 ===== -->
+      <h2>取り組み内容</h2>
+      <div class="detail-grid">
+
+        <div class="box">
+          <h4>課題</h4>
+          <p class="muted">
+            ルーティングを実際に設定する際に、正しくコードを記述しないとページ遷移が失敗したりRoutingErrorが発生するので、
+            生成AIと相談しながら理解を深めていく必要があった。また、予約システムが完成しても設計の時点で考えていた機能(戻るボタン)
+            が抜けていたことがあり機能を過不足なく満たすことも1つの課題点であった。
+          </p>
+        </div>
+
+        <div class="box">
+          <h4>解決</h4>
+          <p class="muted">
+            ルーティングは思考が混雑しないために設計を作っていたのでルーティング図を参考にしながら納得のいく設計ができた。同様にER図も作った
+            おかげで1対多などの関連付けも効率よく設定できた。そして追加機能に関しては、開発段階の前に120項目のテストケースを作成しているので
+            システムが仮完成したらテストを行い、不足していた部分は適度修正するようにした。よって、不足のない機能が完成できた。
+          </p>
+        </div>
+
+        <div class="box">
+          <h4>技術要素</h4>
+          <ul>
+            <li>ER図やルーティング等の設計</li>
+            <li>ユースケースシナリオの作成</li>
+            <li>Dockerによる開発環境の統一</li>
+            <li>VSCodeを用いた開発</li>
+            <li>120項目のテストケースを作成し検証</li>
+          </ul>
+        </div>
+
+        <div class="box">
+          <h4>補足</h4>
+          <p class="muted">
+            面接では「チーム内で自分が担当した部分」「工夫した実装」「苦労して解決した点」を中心に説明する予定。
+          </p>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <small>© Shunki Oi</small>
+  </footer>
+</body>
+</html>
